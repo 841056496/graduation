@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 新加坡毕业典礼 · 行程计划</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F5E6C8;
+    --red: #C41E3A;
+    --red-light: #FFE8EC;
+    --blue: #1B3A5C;
+    --blue-light: #E8F0F8;
+    --dark: #1A1A2E;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0D1B2A 0%, #1B3A5C 40%, #2C5F8A 100%);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(212,168,67,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 80%, rgba(196,30,58,0.08) 0%, transparent 50%);
+  }
+
+  .hero-particles {
+    position: absolute; inset: 0;
+    opacity: 0.3;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+    50% { transform: translateY(-30px) scale(1.5); opacity: 0.6; }
+  }
+
+  .hero-content { position: relative; z-index: 2; padding: 2rem; }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1px solid rgba(212,168,67,0.5);
+    border-radius: 50px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', 'Noto Sans SC', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* Countdown */
+  .countdown-row {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .countdown-item {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.5rem;
+    min-width: 90px;
+  }
+  .countdown-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .countdown-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 4px;
+    background: rgba(0,0,0,0.05);
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--red));
+    transition: width 0.3s ease;
+  }
+
+  /* ===== MAIN ===== */
+  main { max-width: 880px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  /* ===== DAY CARD ===== */
+  .day-section { margin-bottom: 4rem; }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .day-icon {
+    width: 56px; height: 56px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .day-icon.flight { background: var(--blue-light); color: var(--blue); }
+  .day-icon.prep { background: #FEF3C7; color: #B45309; }
+  .day-icon.ceremony { background: #FEE2E2; color: var(--red); }
+  .day-icon.hotel { background: #D1FAE5; color: #065F46; }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .day-date {
+    font-size: 0.9rem;
+    color: var(--gray);
+    font-weight: 400;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--blue-light));
+    border-radius: 1px;
+  }
+
+  .tl-item {
+    position: relative;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.8rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  .tl-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .tl-item.done { opacity: 0.7; }
+  .tl-item.highlight {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+  }
+  .tl-item.important {
+    border-left: 4px solid var(--red);
+    background: linear-gradient(135deg, var(--white) 0%, var(--red-light) 100%);
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -2.03rem;
+    top: 1.8rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 3px var(--gold-light);
+    z-index: 2;
+  }
+  .tl-dot.red { background: var(--red); box-shadow: 0 0 0 3px var(--red-light); }
+  .tl-dot.blue { background: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+  .tl-dot.green { background: #059669; box-shadow: 0 0 0 3px #D1FAE5; }
+
+  .tl-time {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .tl-time.red { color: var(--red); }
+  .tl-time.blue { color: var(--blue); }
+
+  .tl-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .tl-desc {
+    font-size: 0.92rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .tl-desc strong { color: var(--red); font-weight: 600; }
+  .tl-desc em { color: var(--blue); font-style: normal; font-weight: 500; }
+
+  .tl-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .tl-tag {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+  .tl-tag.red { background: var(--red-light); color: var(--red); }
+  .tl-tag.blue { background: var(--blue-light); color: var(--blue); }
+  .tl-tag.gold { background: var(--gold-light); color: #8B6914; }
+
+  .tl-check {
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid #D1D5DB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+    color: transparent;
+    background: var(--white);
+  }
+  .tl-check.checked {
+    background: #059669;
+    border-color: #059669;
+    color: white;
+  }
+
+  /* ===== FLIGHT BOX ===== */
+  .flight-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.5rem;
+  }
+  .flight-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .flight-city {
+    text-align: center;
+    flex: 1;
+  }
+  .flight-city .code {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--blue);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .flight-city .name {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+  .flight-city .terminal {
+    font-size: 0.75rem;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .flight-line {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+    position: relative;
+  }
+  .flight-line::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-light), var(--blue), var(--blue-light));
+  }
+  .flight-line .dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+  .flight-line .duration {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .flight-info-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #F3F4F6;
+  }
+  .flight-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+  .flight-info-item .icon { font-size: 1.2rem; }
+
+  /* ===== MAP LINK ===== */
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+  }
+  .map-link:hover {
+    background: #0F2E4A;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ===== ALERT ===== */
+  .alert {
+    background: var(--red-light);
+    border: 1px solid rgba(196,30,58,0.2);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .alert-content { font-size: 0.9rem; color: var(--red); }
+  .alert-content strong { color: var(--red); }
+
+  .info-box {
+    background: var(--blue-light);
+    border: 1px solid rgba(27,58,92,0.15);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .info-box .info-content { font-size: 0.9rem; color: var(--blue); }
+
+  /* ===== CHECKLIST SUMMARY ===== */
+  .checklist-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .cl-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 1rem;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.9rem;
+  }
+  .cl-checkbox {
+    width: 22px; height: 22px;
+    border: 2px solid #D1D5DB;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: transparent;
+    transition: all 0.3s ease;
+  }
+  .cl-checkbox.checked {
+    background: #059669;
+    border-color: #059669;
+    color: white;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote {
+    text-align: center;
+    padding: 3rem 2rem;
+    margin: 3rem 0;
+    position: relative;
+  }
+  .quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: rgba(212,168,67,0.1);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', 'Noto Sans SC', serif;
+    font-size: 1.2rem;
+    color: var(--blue);
+    font-weight: 500;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--gray);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2rem; }
+    .countdown-item { min-width: 65px; padding: 0.7rem 1rem; }
+    .countdown-num { font-size: 1.5rem; }
+    .tl-item { padding: 1rem 1.2rem; }
+    .tl-check { right: 1rem; top: 1rem; }
+    .flight-city .code { font-size: 1.8rem; }
+  }
+
+  /* print-friendly */
+  @media print {
+    .hero { min-height: auto; padding: 2rem; }
+    .hero-bg, .hero-particles, .hero-scroll { display: none; }
+    .tl-check, .cl-checkbox { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Singapore · June 2026</div>
+    <h1>新加坡<span>毕业典礼</span></h1>
+    <p class="subtitle">A milestone moment — 从成都到新加坡，见证人生重要时刻</p>
+
+    <!-- Countdown -->
+    <div class="countdown-row" id="countdown">
+      <div class="countdown-item"><div class="countdown-num" id="cd-days">--</div><div class="countdown-label">天</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-label">时</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-label">分</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-label">秒</div></div>
+    </div>
+
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#timeline" style="display:inline-flex;align-items:center;gap:6px;padding:12px 28px;background:var(--gold);color:#fff;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all .3s;"
+         onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 30px rgba(212,168,67,0.4)'"
+         onmouseout="this.style.transform='';this.style.boxShadow=''">📋 查看行程</a>
+      <a href="#checklist" style="display:inline-flex;align-items:center;gap:6px;padding:12px 28px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:50px;text-decoration:none;font-weight:500;font-size:0.95rem;transition:all .3s;"
+         onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+         onmouseout="this.style.background='rgba(255,255,255,0.1)'">✅ 出行清单</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">↓ 向下滚动</div>
+</section>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ===== MAIN ===== -->
+<main id="timeline">
+
+  <!-- ========== DAY 1: June 11 ========== -->
+  <section class="day-section">
+    <div class="day-header">
+      <div class="day-icon flight">✈️</div>
+      <div>
+        <div class="day-title">出发日 · 飞抵新加坡</div>
+        <div class="day-date">6月11日 星期四 · 成都 → 新加坡</div>
+      </div>
+    </div>
+
+    <!-- Flight Card -->
+    <div class="flight-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <div style="font-weight:700;font-size:1.1rem;color:var(--blue);">航班 3U3909</div>
+        <div style="font-size:0.8rem;color:var(--gray);">四川航空 · Sichuan Airlines</div>
+      </div>
+      <div class="flight-route">
+        <div class="flight-city">
+          <div class="code">TFU</div>
+          <div class="name">成都天府</div>
+          <div class="terminal">T1 航站楼</div>
+        </div>
+        <div class="flight-line">
+          <div class="dot"></div>
+          <span class="duration">约 5 小时</span>
+        </div>
+        <div class="flight-city">
+          <div class="code">SIN</div>
+          <div class="name">新加坡樟宜</div>
+          <div class="terminal">T2 航站楼</div>
+        </div>
+      </div>
+      <div class="flight-info-row">
+        <div class="flight-info-item"><span class="icon">🛫</span> 10:40 起飞</div>
+        <div class="flight-info-item"><span class="icon">🛬</span> 15:40 到达</div>
+        <div class="flight-info-item"><span class="icon">⏰</span> 6:30 出发 · 7:50 到机场</div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="tl-item highlight" data-check="tl-1">
+        <div class="tl-dot"></div>
+        <div class="tl-time">06:30</div>
+        <div class="tl-title">出发前往天府机场</div>
+        <div class="tl-desc">预计 <strong>7:50</strong> 到达机场，提前到达办理登机手续</div>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-1">✓</div>
+      </div>
+
+      <div class="tl-item" data-check="tl-2">
+        <div class="tl-dot blue"></div>
+        <div class="tl-time blue">10:40</div>
+        <div class="tl-title">航班起飞</div>
+        <div class="tl-desc">四川航空 <strong>3U3909</strong>，从天府机场 <strong>T1</strong> 出发，飞行约 5 小时</div>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-2">✓</div>
+      </div>
+
+      <div class="tl-item" data-check="tl-3">
+        <div class="tl-dot green"></div>
+        <div class="tl-time" style="color:#059669;">15:40</div>
+        <div class="tl-title">抵达新加坡樟宜机场 T2</div>
+        <div class="tl-desc">顺利抵达！接下来：过海关、取行李</div>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-3">✓</div>
+      </div>
+
+      <div class="tl-item important" data-check="tl-4">
+        <div class="tl-dot red"></div>
+        <div class="tl-time red">抵达后 · 关键步骤</div>
+        <div class="tl-title">过海关 + 领取电话卡</div>
+        <div class="tl-desc">
+          <p>🔴 准备 <strong>护照</strong>，填写 <strong>新加坡入境卡</strong></p>
+          <p style="margin-top:6px;">📱 前往 STARHUB 柜台领取电话卡：樟宜机场 T2，Prosegur Change Money Changer (Arrival, Level 1)，<strong>33号行李传送带对面</strong>，柜台编号 <strong>01-181</strong></p>
+          <p style="margin-top:6px;">📌 凭 <strong>护照</strong> 和 <strong>确认码</strong> 取卡 — <strong>自备取卡针！</strong></p>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag red">护照必备</span>
+          <span class="tl-tag red">自备取卡针</span>
+          <span class="tl-tag blue">STARHUB</span>
+        </div>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-4">✓</div>
+      </div>
+
+      <div class="tl-item" data-check="tl-5">
+        <div class="tl-dot blue"></div>
+        <div class="tl-time blue">取卡后</div>
+        <div class="tl-title">打车前往酒店</div>
+        <div class="tl-desc">
+          目的地：<strong>Hotel Mi Rochor（米梧槽酒店）</strong><br>
+          <em>89 Short St, 188216, Singapore</em><br>
+          入住时间：15:00 后 · 退房：6月13日 11:00
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/Hotel+Mi+Rochor+89+Short+St+Singapore+188216" target="_blank" rel="noopener">
+          📍 在 Google Maps 中打开
+        </a>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-5">✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DAY 2: June 12 ========== -->
+  <section class="day-section">
+    <div class="day-header">
+      <div class="day-icon prep">🎓</div>
+      <div>
+        <div class="day-title">准备日 · 领取礼服</div>
+        <div class="day-date">6月12日 星期五</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item important" data-check="tl-6">
+        <div class="tl-dot red"></div>
+        <div class="tl-time red">14:30</div>
+        <div class="tl-title">领取毕业典礼礼服</div>
+        <div class="tl-desc">
+          <p>📍 <strong>1093 Lower Delta Road, Unit #02-09, Singapore 169204</strong></p>
+          <p style="margin-top:6px;">📞 WhatsApp: <strong>+65 8899 6187</strong></p>
+          <p style="margin-top:6px;">💵 <strong>仅收现金！</strong>租赁费 65 新币 + 押金 150 新币 = <strong>共 215 新币</strong></p>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag red">仅收现金</span>
+          <span class="tl-tag gold">215 新币</span>
+          <span class="tl-tag blue">WhatsApp 联系</span>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/1093+Lower+Delta+Road+Singapore+169204" target="_blank" rel="noopener">
+          📍 在 Google Maps 中打开
+        </a>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-6">✓</div>
+      </div>
+    </div>
+
+    <div class="alert">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-content">
+        <strong>重要提醒：</strong>务必准备好 <strong>215 新币现金</strong>（65 租金 + 150 押金），店家不接受刷卡或电子支付。请在出发前换好足够的新币！
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DAY 3: June 13 ========== -->
+  <section class="day-section">
+    <div class="day-header">
+      <div class="day-icon ceremony">🎉</div>
+      <div>
+        <div class="day-title">毕业典礼 · 荣耀时刻</div>
+        <div class="day-date">6月13日 星期六</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item important" data-check="tl-7">
+        <div class="tl-dot red"></div>
+        <div class="tl-time red">08:15</div>
+        <div class="tl-title">注册签到 & 领取礼服</div>
+        <div class="tl-desc">
+          注册和礼服于 <strong>08:15</strong> 开始，请在此时间到达会场。<br>
+          ⏰ 务必在 <strong>9:00 前入座</strong>完毕。
+        </div>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-7">✓</div>
+      </div>
+
+      <div class="tl-item highlight" data-check="tl-8">
+        <div class="tl-dot"></div>
+        <div class="tl-time">09:30 – 11:30</div>
+        <div class="tl-title">🎓 毕业典礼仪式</div>
+        <div class="tl-desc">
+          <p>📍 <strong>The Ritz-Carlton, Millenia Singapore</strong></p>
+          <p style="margin-top:4px;"><em>Grand Ballroom, Marina Bay</em></p>
+          <p style="margin-top:4px;">7 Raffles Avenue, Singapore 039799</p>
+          <p style="margin-top:8px;">典礼包括：仪式 + 下午茶 🍰</p>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag gold">Ritz-Carlton</span>
+          <span class="tl-tag blue">Marina Bay</span>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/The+Ritz-Carlton+Millenia+Singapore+7+Raffles+Avenue+Singapore+039799" target="_blank" rel="noopener">
+          📍 在 Google Maps 中打开
+        </a>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-8">✓</div>
+      </div>
+
+      <div class="tl-item" data-check="tl-9">
+        <div class="tl-dot blue"></div>
+        <div class="tl-time blue">11:00 前</div>
+        <div class="tl-title">退房离店</div>
+        <div class="tl-desc">Hotel Mi Rochor 退房时间为 <strong>11:00</strong>，请提前整理好行李</div>
+        <div class="tl-check" onclick="toggleCheck(this)" data-id="tl-9">✓</div>
+      </div>
+    </div>
+
+    <!-- Dress Code -->
+    <div class="info-box">
+      <div class="alert-icon">👔</div>
+      <div class="info-content">
+        <strong>着装要求 Dress Code：</strong><br>
+        🎓 毕业生：白色长袖上衣 + 深色西裤/裤子 + 深色鞋子 + 全套毕业装<br>
+        👥 宾客：正装出席
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="alert-icon">🎫</div>
+      <div class="info-content">
+        <strong>门票：</strong>将在活动日期前三个工作日通过邮件收到电子门票，请注意查收。
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHECKLIST ========== -->
+  <section id="checklist" class="day-section" style="margin-top:5rem;">
+    <div class="day-header">
+      <div class="day-icon hotel">✅</div>
+      <div>
+        <div class="day-title">出行清单</div>
+        <div class="day-date">出发前逐项确认</div>
+      </div>
+    </div>
+
+    <div class="checklist-summary">
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 护照（有效期检查）</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 新加坡入境卡填写</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 航班确认（3U3909）</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 酒店预订确认</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> STARHUB 确认码</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 取卡针 📌</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 新币现金（≥215 + 备用）</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 白色长袖上衣</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 深色西裤/裤子</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 深色鞋子</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 电子门票（查收邮件）</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 充电器 & 转换插头</div>
+      <div class="cl-item"><div class="cl-checkbox" onclick="toggleCL(this)">✓</div> 正装（宾客用）</div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote">
+    <div class="quote-text">多年苦读，今朝礼成。<br>新加坡之约，值得盛装以赴。</div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<div class="footer">
+  新加坡毕业典礼 · 2026年6月<br>
+  一切顺利，荣耀加身 🎓✨
+</div>
+
+<script>
+// ===== PARTICLES =====
+(function() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 6 + 's';
+    p.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// ===== COUNTDOWN =====
+(function() {
+  const target = new Date('2026-06-13T09:30:00+08:00');
+
+  function update() {
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.querySelectorAll('#countdown .countdown-num').forEach(el => el.textContent = '🎉');
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+
+  update();
+  setInterval(update, 1000);
+})();
+
+// ===== PROGRESS BAR =====
+(function() {
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = Math.min(progress, 100) + '%';
+  });
+})();
+
+// ===== TOGGLE CHECK (timeline) =====
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const id = el.dataset.id;
+  if (id) {
+    const keys = JSON.parse(localStorage.getItem('sg-checks') || '{}');
+    keys[id] = el.classList.contains('checked');
+    localStorage.setItem('sg-checks', JSON.stringify(keys));
+  }
+}
+
+// ===== TOGGLE CHECK (checklist) =====
+function toggleCL(el) {
+  el.classList.toggle('checked');
+}
+
+// ===== LOAD SAVED CHECKS =====
+(function() {
+  const keys = JSON.parse(localStorage.getItem('sg-checks') || '{}');
+  Object.entries(keys).forEach(([id, checked]) => {
+    if (checked) {
+      const el = document.querySelector(`.tl-check[data-id="${id}"]`);
+      if (el) el.classList.add('checked');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
